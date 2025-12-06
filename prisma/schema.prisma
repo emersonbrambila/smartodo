@@ -1,0 +1,57 @@
+datasource db {
+  provider = "sqlite"
+}
+
+generator client {
+  provider = "prisma-client"
+  output   = "../apps/api/src/database/generated/prisma"
+  moduleFormat  = "cjs"
+}
+
+model TodoGroup {
+  id            String    @id @default(uuid())
+  title         String    // O prompt original (ex: "programar viagem")
+  prompt        String    // Prompt completo usado
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  // relacionamento com todos gerados
+  todos         Todo[]
+}
+
+model Todo {
+  id            String     @id @default(uuid())
+  title         String
+  content       String?
+  isCompleted   Boolean    @default(false)
+  priority      Int        @default(1)          // 1 baixa | 5 alta
+  status        Status     @default(PENDING)
+  deadline      DateTime?
+  tags          String?    @default("")        // tags separadas por vírgula
+  complexity    Complexity @default(SIMPLE)    // complexidade da tarefa
+  aiOrigin      AiOrigin   @default(MANUAL)
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+
+  // relacionamento com grupo
+  groupId       String?
+  group         TodoGroup? @relation(fields: [groupId], references: [id])
+}
+
+enum Status {
+  PENDING
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
+enum AiOrigin {
+  MANUAL
+  AI_GENERATED
+}
+
+enum Complexity {
+  SIMPLE
+  MODERATE
+  COMPLEX
+}

@@ -1,0 +1,13 @@
+.github
+node_modules
+dist
+.next
+.env
+*.log
+.vscode
+.DS_Store
+.turbo
+/generated/prisma
+/apps/api/src/database/generated/prisma
+/prisma/database/*
+.env.local
